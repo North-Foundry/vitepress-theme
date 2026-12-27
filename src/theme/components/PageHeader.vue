@@ -35,7 +35,7 @@ const locales = computed(() => {
 
 <template>
   <header
-    class="sticky top-[var(--layout-top-height,0px)] z-10 flex h-14 shrink-0 items-center gap-3 border-b bg-background px-4"
+    class="sticky top-[var(--layout-top-height,0px)] z-10 flex h-14 shrink-0 items-center gap-3 border-b bg-background/88 px-4 backdrop-blur-md"
   >
     <SidebarTrigger :label="messages.toggleNavigation" />
 

@@ -2,8 +2,9 @@
 /**
  * The page of the documentation: the menu, the text and the outline of its sections. The slot
  * `layout-top` stands over all of it, for a site that puts something of its own there; what stays in
- * view as the page scrolls gives its height in `--layout-top-height`. With
- * `layout: page` in its front matter a page has no outline and no links to its neighbours.
+ * view as the page scrolls gives its height in `--layout-top-height`. `layout-bottom` ends the
+ * page, beside the menu. With `layout: page` in its front matter a page has no outline and no links to
+ * its neighbours.
  */
 import { Alert, AlertDescription, AlertTitle } from '@north-foundry/web-ui/alert';
 import { Button } from '@north-foundry/web-ui/button';
@@ -66,6 +67,7 @@ onMounted(() => {
         </div>
         <PageOutline v-if="isDocument && page.headers.length > 0" />
       </div>
+      <div v-if="$slots['layout-bottom']" class="mt-auto"><slot name="layout-bottom" /></div>
     </SidebarInset>
   </SidebarProvider>
 </template>

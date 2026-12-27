@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * The menu of the documentation, built from the folders of its pages: each folder is a group, and
- * the folders inside it are nested lists. On a small screen it is a drawer.
+ * the folders inside it are nested lists. On a small screen it is a drawer. It reaches the top of the
+ * window, so its pages scroll under what a site keeps in view there.
  */
 import {
   Sidebar,
@@ -17,7 +18,7 @@ import {
   useSidebar,
 } from '@north-foundry/web-ui/sidebar';
 import { useData, useRoute } from 'vitepress';
-import { computed, inject, watch } from 'vue';
+import { computed, inject, onMounted, useTemplateRef, watch } from 'vue';
 
 import type { ThemeConfig } from '../../config/index.ts';
 import type { NavigationPage, NavigationSection } from '../../navigation/tree.ts';
@@ -38,6 +39,17 @@ const sections = computed(() => {
   return entries.value.filter((entry): entry is NavigationSection => entry.kind === 'section');
 });
 
+const menu = useTemplateRef<HTMLElement>('menu');
+
+/**
+ * Brings the current page into sight in a menu longer than the window.
+ */
+function showCurrentPage(): void {
+  menu.value?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+}
+onMounted(showCurrentPage);
+watch(() => route.path, showCurrentPage, { flush: 'post' });
+
 /* The drawer covers the page, so it leaves once a page is chosen. */
 watch(() => route.path, () => setOpenMobile(false));
 </script>
@@ -46,9 +58,8 @@ watch(() => route.path, () => setOpenMobile(false));
   <Sidebar
     :label="messages.navigation"
     :description="messages.navigationDescription"
-    class="top-[var(--layout-top-height,0px)] h-[calc(100svh-var(--layout-top-height,0px))]"
   >
-    <SidebarHeader v-if="brand !== false">
+    <SidebarHeader v-if="brand !== false" class="pt-[calc(var(--layout-top-height,0px)+0.5rem)]">
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton as="a" :href="startLink" size="lg">
@@ -59,8 +70,10 @@ watch(() => route.path, () => setOpenMobile(false));
       </SidebarMenu>
     </SidebarHeader>
 
-    <SidebarContent>
-      <nav :aria-label="messages.navigation">
+    <SidebarContent
+      :class="brand === false && 'scroll-pt-[var(--layout-top-height,0px)] pt-[var(--layout-top-height,0px)]'"
+    >
+      <nav ref="menu" :aria-label="messages.navigation">
         <SidebarGroup v-if="pages.length > 0">
           <SidebarGroupContent>
             <SidebarMenu><NavigationEntries :entries="pages" /></SidebarMenu>

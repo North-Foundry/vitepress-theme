@@ -2,8 +2,11 @@ import { useEventListener } from '@vueuse/core';
 import { onContentUpdated } from 'vitepress';
 import { onMounted, type Ref, ref } from 'vue';
 
-/** How far below the place where a link to it stops a heading already counts as reached. */
-const READING_MARGIN = 16;
+/**
+ * How far below the place where a link to it stops a heading already counts as reached. It leaves room for
+ * a bar over the page that narrows once the link has moved it.
+ */
+const READING_MARGIN = 40;
 
 /**
  * Follows the heading being read: the last one that reached the place where a link to it stops, or the

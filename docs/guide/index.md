@@ -36,9 +36,9 @@ import { createTheme } from '@north-foundry/vitepress-theme';
 export default createTheme();
 ```
 
-## Something over the page
+## Something around the page
 
-As in VitePress's own theme, a site extends the layout through its slots. `layout-top` stands across the window, over the menu and the page: the theme puts nothing there.
+As in VitePress's own theme, a site extends the layout through its slots, which the theme leaves empty. `layout-top` stands across the window, over the menu and the page. `layout-bottom` ends the page, beside the menu, for a footer.
 
 ```ts
 import { createTheme } from '@north-foundry/vitepress-theme';
@@ -53,7 +53,7 @@ export default {
 };
 ```
 
-`brand: false` leaves the logo out of the menu, for a bar that has it already. If the bar stays in view while the page scrolls, give its height to the theme, which moves the menu and the outline below it:
+`brand: false` leaves the logo out of the menu, for a bar that has it already. If the bar stays in view while the page scrolls, give its height to the theme, which starts the menu and the outline below it. Both the page and a menu without a logo scroll under the bar, so it can let them show through:
 
 ```css
 @media (min-width: 48rem) {
