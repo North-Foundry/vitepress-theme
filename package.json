@@ -25,6 +25,7 @@
     "@lucide/vue": "^1.95.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
+    "minisearch": "^7.2.0",
     "tailwindcss": "^4.3.5"
   },
   "peerDependencies": {

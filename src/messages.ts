@@ -17,6 +17,17 @@ export interface Messages {
   nextPage: string;
   pageTurn: string;
   language: string;
+  search: string;
+  searchClear: string;
+  searchClose: string;
+  searchResults: string;
+  searchLoading: string;
+  searchEmpty: string;
+  searchFailed: string;
+  /**
+   * How many results there are, read to screen readers, with `{count}` for the number.
+   */
+  searchCount: string;
   untranslatedTitle: string;
   untranslatedDescription: string;
   notFoundTitle: string;
@@ -37,6 +48,14 @@ export const english: Messages = {
   nextPage: 'Next',
   pageTurn: 'Previous and next page',
   language: 'Language',
+  search: 'Search',
+  searchClear: 'Clear the search',
+  searchClose: 'Close the search',
+  searchResults: 'Pages found',
+  searchLoading: 'Searching…',
+  searchEmpty: 'Nothing found',
+  searchFailed: 'The search is not available. Try again.',
+  searchCount: 'Results: {count}',
   untranslatedTitle: 'Not translated yet',
   untranslatedDescription: 'This page is shown in its original language.',
   notFoundTitle: 'Page not found',
@@ -57,6 +76,14 @@ export const italian: Messages = {
   nextPage: 'Successiva',
   pageTurn: 'Pagina precedente e successiva',
   language: 'Lingua',
+  search: 'Cerca',
+  searchClear: 'Cancella la ricerca',
+  searchClose: 'Chiudi la ricerca',
+  searchResults: 'Pagine trovate',
+  searchLoading: 'Ricerca in corso…',
+  searchEmpty: 'Nessun risultato',
+  searchFailed: 'La ricerca non è disponibile. Riprova.',
+  searchCount: 'Risultati: {count}',
   untranslatedTitle: 'Non ancora tradotta',
   untranslatedDescription: 'Questa pagina è mostrata nella lingua originale.',
   notFoundTitle: 'Pagina non trovata',

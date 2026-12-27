@@ -15,4 +15,4 @@ Documentazione disegnata interamente con i componenti di [web-ui](https://github
 
 ## Cosa non fa ancora
 
-La ricerca, tra le altre cose, aspetta un componente che web-ui non ha. La cartella `todo` del repository li elenca.
+Il pulsante per copiare il codice, tra le altre cose, aspetta un componente che web-ui non ha. La cartella `todo` del repository li elenca.

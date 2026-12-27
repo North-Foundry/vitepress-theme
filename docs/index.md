@@ -15,4 +15,4 @@ Documentation drawn entirely with the components of [web-ui](https://github.com/
 
 ## What it does not do yet
 
-Search, among others, waits for a component that web-ui does not have. The `todo` folder of the repository lists them.
+A copy button on code, among others, waits for a component that web-ui does not have. The `todo` folder of the repository lists them.

@@ -4,13 +4,14 @@
  * @packageDocumentation
  */
 import tailwindcss from '@tailwindcss/vite';
-import type { UserConfig } from 'vitepress';
+import type { DefaultTheme, UserConfig } from 'vitepress';
 
 import type { Messages } from '../messages.ts';
 import type { MenuGroup } from '../navigation/tree.ts';
 import { codeTheme } from './codeTheme.ts';
 import { renderWithComponents } from './markdown.ts';
 import { markDocument, type ProductLook, productPlugin } from './product.ts';
+import { localSearch } from './search.ts';
 
 export { english, italian, type Messages } from '../messages.ts';
 export type { MenuGroup } from '../navigation/tree.ts';
@@ -34,6 +35,10 @@ export interface ThemeConfig {
    * from the folders, and only its pages have a place and neighbours.
    */
   menu?: MenuGroup[];
+  /**
+   * The index of the search, which the theme sets up.
+   */
+  search?: DefaultTheme.Config['search'];
 }
 
 /**
@@ -44,6 +49,7 @@ export function documentationTheme(look: ProductLook): UserConfig<ThemeConfig> {
     cleanUrls: true,
     // The product decides the colour scheme, not the reader's system.
     appearance: false,
+    themeConfig: { search: localSearch },
     markdown: {
       theme: codeTheme,
       headers: { level: [2, 3] },

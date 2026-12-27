@@ -235,6 +235,7 @@ __metadata:
     "@tailwindcss/vite": "npm:^4.3.5"
     "@types/node": "npm:^24.19.5"
     "@vueuse/core": "npm:^15.1.0"
+    minisearch: "npm:^7.2.0"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.5"

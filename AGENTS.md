@@ -1,7 +1,8 @@
 # Project instructions
 
 - Draw everything with the components of `@north-foundry/web-ui`, used as they are. When one is
-  missing, leave the feature out and describe the component in `todo/`; never build it here.
+  missing, leave the feature out and describe the component in `todo/`; never build it here. The search
+  is the one exception: `DocsSearch` puts web-ui's field together with a list of its own, as Sandpost does.
 - Write no CSS of our own and no colours: only web-ui's tokens, through Tailwind classes that place
   components on the page.
 - Never write a font size, neither by hand nor with Tailwind's own `text-sm` or `text-lg`: text in the

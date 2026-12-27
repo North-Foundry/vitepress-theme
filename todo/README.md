@@ -4,7 +4,6 @@ The theme draws nothing of its own: what web-ui does not have stays out until it
 
 | Component | Without it |
 | --- | --- |
-| [Search dialog](./search-dialog.md) | There is no search |
 | [Navigation menu](./navigation-menu.md) | There is no menu at the top of the page |
 | [Heading link](./heading-link.md) | Headings have no link to themselves |
 | [Code block](./code-block.md) | Code has no copy button, title or language |

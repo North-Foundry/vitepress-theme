@@ -8,7 +8,7 @@ A [VitePress](https://vitepress.dev) theme drawn entirely with the components of
 - Each product chooses one of web-ui's themes for its site.
 - Front matter is checked: a mistake stops the build.
 
-What waits for a component web-ui does not have, search included, is in [`todo`](./todo/README.md).
+What waits for a component web-ui does not have is in [`todo`](./todo/README.md).
 
 ## Use
 

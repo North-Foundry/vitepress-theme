@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The bar over the page: the button of the menu, where the page is, and the choice of language.
+ * The bar over the page: the button of the menu, where the page is, the search and the choice of language.
  */
 import { Languages } from '@lucide/vue';
 import {
@@ -23,6 +23,7 @@ import { computed } from 'vue';
 
 import { useNavigation } from '../../navigation/useNavigation.ts';
 import { useMessages } from '../useMessages.ts';
+import DocsSearch from './DocsSearch.vue';
 
 const { localeIndex, page, site } = useData();
 const { linkToLocale, trail } = useNavigation();
@@ -49,12 +50,13 @@ const locales = computed(() => {
       </BreadcrumbList>
     </Breadcrumb>
 
+    <DocsSearch />
+
     <DropdownMenu v-if="locales.length > 1">
       <DropdownMenuTrigger as-child>
         <Button
           variant="ghost"
           size="sm"
-          class="ml-auto"
           :aria-label="`${messages.language}: ${site.locales[localeIndex]?.label}`"
         >
           <Languages aria-hidden="true" />
