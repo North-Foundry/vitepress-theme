@@ -1,0 +1,12 @@
+node_modules/
+.yarn/*
+.pnp.*
+dist/
+**/.vitepress/cache/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+.idea/
+.claude/launch.json

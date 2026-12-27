@@ -1,0 +1,64 @@
+---
+title: Installation
+section:
+  title: Guide
+  order: 1
+---
+
+# Installation
+
+The theme is not published yet: use it from a checkout beside your project.
+
+## Configuration
+
+Extend the configuration of the theme and choose the look of the product.
+
+```ts
+// .vitepress/config.ts
+import { documentationTheme } from '@north-foundry/vitepress-theme/config';
+import { sandpostTheme } from '@north-foundry/web-ui/themes';
+import { defineConfig } from 'vitepress';
+
+export default defineConfig({
+  extends: documentationTheme({ theme: sandpostTheme, scheme: 'light' }),
+  title: 'Sandpost',
+});
+```
+
+## Theme
+
+Export the theme, with the logo of the product if it has one.
+
+```ts
+// .vitepress/theme/index.ts
+import { createTheme } from '@north-foundry/vitepress-theme';
+
+export default createTheme();
+```
+
+## Something over the page
+
+As in VitePress's own theme, a site extends the layout through its slots. `layout-top` stands across the window, over the menu and the page: the theme puts nothing there.
+
+```ts
+import { createTheme } from '@north-foundry/vitepress-theme';
+import { h } from 'vue';
+import SiteNavbar from './SiteNavbar.vue';
+
+const documentation = createTheme({ brand: false });
+
+export default {
+  ...documentation,
+  Layout: () => h(documentation.Layout!, null, { 'layout-top': () => h(SiteNavbar) }),
+};
+```
+
+`brand: false` leaves the logo out of the menu, for a bar that has it already. If the bar stays in view while the page scrolls, give its height to the theme, which moves the menu and the outline below it:
+
+```css
+@media (min-width: 48rem) {
+  :root {
+    --layout-top-height: 4rem;
+  }
+}
+```

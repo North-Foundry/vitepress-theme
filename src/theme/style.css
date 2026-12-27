@@ -1,0 +1,6 @@
+/* Tailwind and web-ui. The product's own theme follows, from `virtual:vitepress-theme/product`. */
+@import 'tailwindcss';
+@import '@north-foundry/web-ui/base.css';
+
+/* Tailwind skips installed packages, so the theme names its own classes, those of its Markdown too. */
+@source '../**/*.{ts,vue}';
