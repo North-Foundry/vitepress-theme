@@ -15,5 +15,7 @@
 - Write everything in English, with complete names and a `/** */` comment on every function.
 - Keep accessibility first: keyboard, focus, names, contrast and reduced motion.
 - Keep `docs/`, which documents the theme, true to what it does.
+- Every version has its notes in `release-notes/v<version>.md`, for the people who use the theme; the tag
+  publishes nothing without them.
 
 Run `yarn check-types`, `yarn test` and `yarn build` before finishing.

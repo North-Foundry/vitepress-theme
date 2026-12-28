@@ -1,10 +1,21 @@
 {
   "name": "@north-foundry/vitepress-theme",
   "version": "0.1.0",
-  "private": true,
   "description": "A VitePress theme drawn entirely with North Foundry's web-ui components.",
   "license": "MIT",
   "author": "North Foundry",
+  "homepage": "https://github.com/North-Foundry/vitepress-theme#readme",
+  "bugs": "https://github.com/North-Foundry/vitepress-theme/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/North-Foundry/vitepress-theme.git"
+  },
+  "keywords": [
+    "vitepress",
+    "vitepress-theme",
+    "documentation",
+    "vue"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -14,12 +25,29 @@
     "./config": "./src/config/index.ts",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./src/theme/index.ts",
+      "./config": {
+        "types": "./dist/config/index.d.ts",
+        "default": "./dist/config/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
+    "build:config": "tsc -p tsconfig.build.json",
     "preview": "vitepress preview docs",
     "check-types": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "yarn build:config"
   },
   "dependencies": {
     "@lucide/vue": "^1.95.0",

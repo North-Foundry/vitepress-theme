@@ -1,0 +1,93 @@
+# Publishes the package to npm when a tag such as v0.1.0 is pushed, then creates its GitHub release with
+# release-notes/<tag>.md. npm trusts this file by its name, so there is no token to keep: renaming it
+# means changing the package's settings too.
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  # Comes first, so a tag without notes stops before anything is built or published.
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag is the package's version
+        run: |
+          version="v$(jq -r .version package.json)"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version"
+            exit 1
+          fi
+      - name: Check that the version has release notes
+        run: |
+          if ! grep -q '[^[:space:]]' "release-notes/$GITHUB_REF_NAME.md"; then
+            echo "::error::Write what changed in release-notes/$GITHUB_REF_NAME.md, then tag again"
+            exit 1
+          fi
+
+  check:
+    needs: prepare
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: corepack enable
+      - run: yarn install --immutable
+      # Yarn packs, as it swaps the exports from the sources to the build; npm publishes, as it signs
+      # in through GitHub.
+      - run: yarn pack --out "$RUNNER_TEMP/package.tgz"
+      - run: npm publish "$RUNNER_TEMP/package.tgz" --access public
+
+  # Comes after npm, so a release never announces a version that cannot be installed.
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The link to every change needs the tag before this one.
+          fetch-depth: 0
+      - name: Write the notes
+        run: |
+          cat "release-notes/$GITHUB_REF_NAME.md" > "$RUNNER_TEMP/notes.md"
+          if previous="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_REF_NAME^" 2>/dev/null)"; then
+            printf '\n**Every change**: %s/%s/compare/%s...%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME" >> "$RUNNER_TEMP/notes.md"
+          fi
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

@@ -7,7 +7,9 @@ section:
 
 # Installation
 
-The theme is not published yet: use it from a checkout beside your project.
+```bash
+yarn add -D @north-foundry/vitepress-theme @north-foundry/web-ui vitepress@2.0.0-alpha.20 vue
+```
 
 ## Configuration
 
