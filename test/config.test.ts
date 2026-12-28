@@ -32,6 +32,11 @@ describe('Markdown', () => {
     expect(environment.headers?.map(({ title }) => title)).toEqual(['Before', 'After']);
   });
 
+  it('draws a line above each section, but not between two headings or above a subsection', async () => {
+    const html = await render('# Page\n\n## First\n\nText\n\n### Part\n\nText\n\n## Second');
+    expect(html.match(/<Separator \/>\s*<h\d id="[\w-]+"/g)).toEqual(['<Separator />\n<h2 id="second"']);
+  });
+
   it('writes tables with the table components', async () => {
     const html = await render('| A |\n| :-: |\n| b |');
     expect(html).toContain('<TableHead style="text-align:center">A</TableHead>');

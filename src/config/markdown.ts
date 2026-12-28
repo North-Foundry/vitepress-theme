@@ -34,11 +34,29 @@ const tableComponents: Record<string, string> = {
  * Makes Markdown render as web-ui components. Text stays plain HTML, which `Typeset` sets around the page.
  */
 export function renderWithComponents(markdown: MarkdownRenderer): void {
+  renderSections(markdown);
   renderTables(markdown);
   renderCallouts(markdown);
   renderCode(markdown);
   renderCodeGroups(markdown);
   markdown.renderer.rules.hr = () => '<Separator />\n';
+}
+
+/**
+ * Draws a line above each section of a page, which starts at a heading of the second level. A section
+ * that follows another heading, or stands inside a container, has none.
+ */
+function renderSections(markdown: MarkdownRenderer): void {
+  const renderHeading = markdown.renderer.rules.heading_open;
+  markdown.renderer.rules.heading_open = (tokens, index, options, environment, renderer) => {
+    const token = tokens[index]!;
+    const heading = renderHeading
+      ? renderHeading(tokens, index, options, environment, renderer)
+      : renderer.renderToken(tokens, index, options);
+    const previous = tokens[index - 1];
+    const startsSection = token.tag === 'h2' && token.level === 0 && previous && previous.type !== 'heading_close';
+    return startsSection ? `<Separator />\n${heading}` : heading;
+  };
 }
 
 /**

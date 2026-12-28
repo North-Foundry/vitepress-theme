@@ -7,6 +7,11 @@ order: 2
 
 Pages use the syntax of VitePress, and web-ui draws the result.
 
+## Sections
+
+A heading of the second level starts a section, with a line above it. Headings of the third level divide
+a section and are much smaller.
+
 ## Callouts
 
 ::: info

@@ -60,7 +60,7 @@ onMounted(() => {
               <AlertDescription>{{ messages.untranslatedDescription }}</AlertDescription>
             </div>
           </Alert>
-          <Typeset as-child class="[--typeset-scroll-margin:calc(var(--layout-top-height,0px)+5rem)]">
+          <Typeset as-child class="[--typeset-h3:var(--type-heading)] [--typeset-scroll-margin:calc(var(--layout-top-height,0px)+5rem)]">
             <Content as="article" :lang="contentLanguage" />
           </Typeset>
           <PageTurn v-if="isDocument" />
