@@ -15,10 +15,6 @@ export interface ProductLook {
    * The value of one of the theme's accents; its first one when left out.
    */
   accent?: string;
-  /**
-   * The colour scheme, for a theme that has both.
-   */
-  scheme?: 'light' | 'dark';
 }
 
 /** The module that brings the stylesheet of the product's theme, and no other. */
@@ -28,7 +24,7 @@ const RESOLVED_PRODUCT_MODULE = `\0${PRODUCT_MODULE}`;
 /**
  * Writes the theme on the `<html>` element, so the page has its colours before any script runs.
  */
-export function markDocument(html: string, { theme, accent, scheme = 'dark' }: ProductLook): string {
+export function markDocument(html: string, { theme, accent }: ProductLook): string {
   const chosenAccent = theme.accents?.find(({ value }) => value === accent) ?? theme.accents?.[0];
   if (accent && chosenAccent?.value !== accent) {
     throw new Error(`The theme "${theme.name}" has no accent "${accent}"`);
@@ -37,7 +33,6 @@ export function markDocument(html: string, { theme, accent, scheme = 'dark' }: P
   const attributes = [
     `data-theme="${theme.value}"`,
     ...(chosenAccent ? [`data-accent="${chosenAccent.value}"`] : []),
-    `class="${scheme === 'light' ? 'paper' : 'dark'}"`,
   ];
   return html.replace('<html', `<html ${attributes.join(' ')}`);
 }

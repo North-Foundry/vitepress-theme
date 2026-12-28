@@ -29,12 +29,12 @@
     "tailwindcss": "^4.3.5"
   },
   "peerDependencies": {
-    "@north-foundry/web-ui": "^0.9.0",
+    "@north-foundry/web-ui": "^1.0.0",
     "vitepress": "2.0.0-alpha.20",
     "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@north-foundry/web-ui": "^0.9.0",
+    "@north-foundry/web-ui": "^1.0.0",
     "@types/node": "^24.19.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.5",

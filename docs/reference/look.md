@@ -11,4 +11,5 @@ order: 1
 | --- | --- |
 | `theme` | A theme of `@north-foundry/web-ui/themes`. |
 | `accent` | One of the theme's accents; its first one by default. |
-| `scheme` | `light` or `dark`, for a theme that has both. Dark by default. |
+
+Light and dark are VitePress's own: a page follows the reader's computer, and `isDark` of `useData()` tells which one is on screen.

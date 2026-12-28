@@ -3,7 +3,7 @@ import { sandpostTheme } from '@north-foundry/web-ui/themes';
 import { defineConfig } from 'vitepress';
 
 export default defineConfig<ThemeConfig>({
-  extends: documentationTheme({ theme: sandpostTheme, scheme: 'light' }),
+  extends: documentationTheme({ theme: sandpostTheme }),
   title: 'VitePress theme',
   description: "A VitePress theme drawn entirely with North Foundry's web-ui components.",
   themeConfig: {

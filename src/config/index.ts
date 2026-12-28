@@ -47,8 +47,6 @@ export interface ThemeConfig {
 export function documentationTheme(look: ProductLook): UserConfig<ThemeConfig> {
   return {
     cleanUrls: true,
-    // The product decides the colour scheme, not the reader's system.
-    appearance: false,
     themeConfig: { search: localSearch },
     markdown: {
       theme: codeTheme,

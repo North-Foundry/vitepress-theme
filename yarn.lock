@@ -231,7 +231,7 @@ __metadata:
   resolution: "@north-foundry/vitepress-theme@workspace:."
   dependencies:
     "@lucide/vue": "npm:^1.95.0"
-    "@north-foundry/web-ui": "npm:^0.9.0"
+    "@north-foundry/web-ui": "npm:^1.0.0"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@types/node": "npm:^24.19.5"
     "@vueuse/core": "npm:^15.1.0"
@@ -244,15 +244,15 @@ __metadata:
     vue: "npm:^3.5.48"
     vue-tsc: "npm:^3.4.4"
   peerDependencies:
-    "@north-foundry/web-ui": ^0.9.0
+    "@north-foundry/web-ui": ^1.0.0
     vitepress: 2.0.0-alpha.20
     vue: ^3.5.48
   languageName: unknown
   linkType: soft
 
-"@north-foundry/web-ui@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@north-foundry/web-ui@npm:0.9.0"
+"@north-foundry/web-ui@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@north-foundry/web-ui@npm:1.0.0"
   dependencies:
     "@internationalized/date": "npm:^3.12.4"
     "@lucide/vue": "npm:^1.95.0"
@@ -291,7 +291,7 @@ __metadata:
       optional: true
     "@lezer/highlight":
       optional: true
-  checksum: 10c0/fe0c1fced4da798db3ecf3540b5723c21d155e1490ee12e889e2b77f21512874c9c49b1718d92828102d9a31e7bbe64586a5e65bb1aafdf555c14ef531b9a9da
+  checksum: 10c0/87908aa0bec904da5c352a66a5c0a6a427b352da22ad6fe8784cc594a0bc64cc08573ae70cf53a591f759182b9155ab1051f01f82ba087d8f27327e28367b9fc
   languageName: node
   linkType: hard
 

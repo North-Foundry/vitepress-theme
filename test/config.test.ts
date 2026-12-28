@@ -56,11 +56,11 @@ describe('Markdown', () => {
 
 describe('markDocument', () => {
   it('writes the look of the product on the document', () => {
-    expect(markDocument('<html lang="en">', { theme: sandpostTheme, scheme: 'light' })).toBe(
-      '<html data-theme="sandpost" class="paper" lang="en">',
+    expect(markDocument('<html lang="en">', { theme: sandpostTheme })).toBe(
+      '<html data-theme="sandpost" data-accent="default" lang="en">',
     );
     expect(markDocument('<html>', { theme: newYorkTheme, accent: 'zinc' })).toBe(
-      '<html data-theme="new-york" data-accent="zinc" class="dark">',
+      '<html data-theme="new-york" data-accent="zinc">',
     );
   });
 
