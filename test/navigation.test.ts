@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { type PageEntry, pathFromFile, readPageMetadata } from '../src/navigation/pageMetadata.ts';
-import { navigationFor, navigationFromMenu, pagesInOrder, sectionsAbove, splitLocale } from '../src/navigation/tree.ts';
+import { isAbove, navigationFor, navigationFromMenu, pagesInOrder, sectionsAbove, splitLocale } from '../src/navigation/tree.ts';
 
 const locales = ['root', 'it'];
 const pages: PageEntry[] = [
@@ -56,6 +56,13 @@ describe('paths', () => {
 
   it('drops the name of index files', () => {
     expect(['index.md', 'guide/index.md', 'guide/my-index.md'].map(pathFromFile)).toEqual(['', 'guide/', 'guide/my-index']);
+  });
+});
+
+describe('isAbove', () => {
+  it('knows the part of the site a page is in', () => {
+    expect(['/docs/', '/', '/#features', '/other/', 'https://example.com/'].map((link) => isAbove(link, 'docs/guide/a')))
+      .toEqual([true, false, false, false, false]);
   });
 });
 

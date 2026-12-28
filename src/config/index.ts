@@ -19,6 +19,19 @@ export type { ProductLook } from './product.ts';
 export { untranslatedPages } from './translations.ts';
 
 /**
+ * A link of the site beside those of its pages.
+ */
+export interface SiteLink {
+  title: string;
+  link: string;
+  /**
+   * Leaves the link only in the menu of small screens, at its start or its end, for one that a bar of
+   * the site has room for on the others.
+   */
+  smallScreens?: 'start' | 'end';
+}
+
+/**
  * What the theme reads from `themeConfig`, which each locale can change.
  */
 export interface ThemeConfig {
@@ -29,7 +42,7 @@ export interface ThemeConfig {
   /**
    * Links at the foot of the menu, such as the repository.
    */
-  links?: { title: string; link: string }[];
+  links?: SiteLink[];
   /**
    * The menu written by hand, for a site whose folders do not say its order. It replaces the one made
    * from the folders, and only its pages have a place and neighbours.

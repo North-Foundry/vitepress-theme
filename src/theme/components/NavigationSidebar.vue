@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * The menu of the documentation, built from the folders of its pages: each folder is a group, and
- * the folders inside it are nested lists. On a small screen it is a drawer. It reaches the top of the
- * window, so its pages scroll under what a site keeps in view there.
+ * the folders inside it are nested lists. On a small screen `NavigationSheet` takes its place. It reaches
+ * the top of the window, so its pages scroll under what a site keeps in view there.
  */
 import {
   Sidebar,
@@ -20,24 +20,20 @@ import {
 import { useData, useRoute } from 'vitepress';
 import { computed, inject, onMounted, useTemplateRef, watch } from 'vue';
 
-import type { ThemeConfig } from '../../config/index.ts';
-import type { NavigationPage, NavigationSection } from '../../navigation/tree.ts';
 import { useNavigation } from '../../navigation/useNavigation.ts';
 import { brandKey } from '../brand.ts';
 import { useMessages } from '../useMessages.ts';
 import NavigationEntries from './NavigationEntries.vue';
+import NavigationSheet from './NavigationSheet.vue';
 
-const { site, theme } = useData<ThemeConfig>();
-const { entries, startLink } = useNavigation();
+const { site } = useData();
+const { pages, sections, siteLinks, startLink } = useNavigation();
 const messages = useMessages();
 const brand = inject(brandKey, undefined);
 const route = useRoute();
-const { setOpenMobile } = useSidebar();
+const { isMobile } = useSidebar();
 
-const pages = computed(() => entries.value.filter((entry): entry is NavigationPage => entry.kind === 'page'));
-const sections = computed(() => {
-  return entries.value.filter((entry): entry is NavigationSection => entry.kind === 'section');
-});
+const links = computed(() => siteLinks.value.filter(({ smallScreens }) => !smallScreens));
 
 const menu = useTemplateRef<HTMLElement>('menu');
 
@@ -49,16 +45,11 @@ function showCurrentPage(): void {
 }
 onMounted(showCurrentPage);
 watch(() => route.path, showCurrentPage, { flush: 'post' });
-
-/* The drawer covers the page, so it leaves once a page is chosen. */
-watch(() => route.path, () => setOpenMobile(false));
 </script>
 
 <template>
-  <Sidebar
-    :label="messages.navigation"
-    :description="messages.navigationDescription"
-  >
+  <NavigationSheet v-if="isMobile" />
+  <Sidebar v-else>
     <SidebarHeader v-if="brand !== false" class="pt-[calc(var(--layout-top-height,0px)+0.5rem)]">
       <SidebarMenu>
         <SidebarMenuItem>
@@ -88,9 +79,9 @@ watch(() => route.path, () => setOpenMobile(false));
       </nav>
     </SidebarContent>
 
-    <SidebarFooter v-if="theme.links?.length">
+    <SidebarFooter v-if="links.length > 0">
       <SidebarMenu>
-        <SidebarMenuItem v-for="{ title, link } in theme.links" :key="link">
+        <SidebarMenuItem v-for="{ title, link } in links" :key="link">
           <SidebarMenuButton as="a" :href="link"><span>{{ title }}</span></SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

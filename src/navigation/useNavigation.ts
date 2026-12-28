@@ -4,7 +4,8 @@ import { computed } from 'vue';
 import type { ThemeConfig } from '../config/index.ts';
 import { pathFromFile } from './pageMetadata.ts';
 import { data as pages } from './pages.data.ts';
-import { localePrefix, navigationFor, navigationFromMenu, pagesInOrder, sectionsAbove, splitLocale } from './tree.ts';
+import type { NavigationPage, NavigationSection } from './tree.ts';
+import { isAbove, localePrefix, navigationFor, navigationFromMenu, pagesInOrder, sectionsAbove, splitLocale } from './tree.ts';
 
 /**
  * The menu in the language on screen and the place of the current page in it.
@@ -42,14 +43,28 @@ export function useNavigation() {
     return linkTo(localePrefix(target) + (page.value.isNotFound ? '' : path));
   }
 
+  const siteLinks = computed(() => {
+    return (theme.value.links ?? []).map(({ title, link, smallScreens }) => {
+      return { title, link: withBase(link), smallScreens, isCurrent: isAbove(link, currentPath.value) };
+    });
+  });
+  const languages = computed(() => {
+    return Object.entries(site.value.locales).map(([key, { label, lang }]) => {
+      return { key, label, lang, link: linkToLocale(key), isCurrent: key === locale.value };
+    });
+  });
+
   return {
     entries,
+    pages: computed(() => entries.value.filter((entry): entry is NavigationPage => entry.kind === 'page')),
+    sections: computed(() => entries.value.filter((entry): entry is NavigationSection => entry.kind === 'section')),
+    siteLinks,
+    languages,
     currentPath,
     startLink: computed(() => linkTo(localePrefix(locale.value))),
     trail: computed(() => sectionsAbove(entries.value, currentPath.value)),
     previousPage: computed(() => orderedPages.value[position.value - 1]),
     nextPage: computed(() => (position.value < 0 ? undefined : orderedPages.value[position.value + 1])),
     linkTo,
-    linkToLocale,
   };
 }

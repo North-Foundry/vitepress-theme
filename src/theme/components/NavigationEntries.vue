@@ -21,6 +21,10 @@ defineProps<{
    * Whether the rows belong to a folder inside a group.
    */
   nested?: boolean;
+  /**
+   * `lg` makes the rows tall enough for a finger.
+   */
+  size?: 'default' | 'lg';
 }>();
 
 const { currentPath, linkTo } = useNavigation();
@@ -37,6 +41,8 @@ const { currentPath, linkTo } = useNavigation();
       v-if="entry.kind === 'page'"
       as="a"
       :href="linkTo(entry.path)"
+      :size="nested ? undefined : size"
+      :class="nested && size === 'lg' && 'h-12'"
       :is-active="entry.path === currentPath"
       :aria-current="entry.path === currentPath ? 'page' : undefined"
     >
@@ -44,7 +50,7 @@ const { currentPath, linkTo } = useNavigation();
     </component>
     <template v-else>
       <SidebarGroupLabel>{{ entry.title }}</SidebarGroupLabel>
-      <SidebarMenuSub><NavigationEntries :entries="entry.entries" nested /></SidebarMenuSub>
+      <SidebarMenuSub><NavigationEntries :entries="entry.entries" :size="size" nested /></SidebarMenuSub>
     </template>
   </component>
 </template>

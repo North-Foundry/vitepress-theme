@@ -11,6 +11,7 @@ export interface Messages {
   navigation: string;
   navigationDescription: string;
   toggleNavigation: string;
+  closeNavigation: string;
   breadcrumb: string;
   outline: string;
   previousPage: string;
@@ -42,6 +43,7 @@ export const english: Messages = {
   navigation: 'Documentation',
   navigationDescription: 'The pages of this documentation.',
   toggleNavigation: 'Toggle navigation',
+  closeNavigation: 'Close the menu',
   breadcrumb: 'Breadcrumb',
   outline: 'On this page',
   previousPage: 'Previous',
@@ -70,6 +72,7 @@ export const italian: Messages = {
   navigation: 'Documentazione',
   navigationDescription: 'Le pagine di questa documentazione.',
   toggleNavigation: 'Mostra o nascondi il menu',
+  closeNavigation: 'Chiudi il menu',
   breadcrumb: 'Percorso',
   outline: 'In questa pagina',
   previousPage: 'Precedente',

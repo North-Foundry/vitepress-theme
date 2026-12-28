@@ -107,6 +107,14 @@ export function sectionsAbove(entries: readonly NavigationEntry[], path: string)
 }
 
 /**
+ * Whether a link of the site leads to the part of it that holds a page, such as `/docs/` for
+ * `docs/guide/`. The start of the site holds everything, so it says nothing.
+ */
+export function isAbove(link: string, path: string): boolean {
+  return link !== '/' && link.endsWith('/') && `/${path}`.startsWith(link);
+}
+
+/**
  * Builds the entries of one folder: its index page first, then its pages and folders by place.
  */
 function entriesOf(folder: string, pages: readonly LocalizedPage[], prefix: string): NavigationEntry[] {

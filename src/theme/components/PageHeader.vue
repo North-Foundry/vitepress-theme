@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
- * The bar over the page: the button of the menu, where the page is, the search and the choice of language.
+ * The bar over the page: the button of the menu, where the page is, the search and the choice of
+ * language, which on a small screen is in the menu.
  */
-import { Languages } from '@lucide/vue';
+import { Languages, Menu, PanelLeft } from '@lucide/vue';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,20 +26,21 @@ import { useNavigation } from '../../navigation/useNavigation.ts';
 import { useMessages } from '../useMessages.ts';
 import DocsSearch from './DocsSearch.vue';
 
-const { localeIndex, page, site } = useData();
-const { linkToLocale, trail } = useNavigation();
+const { page } = useData();
+const { languages, trail } = useNavigation();
 const messages = useMessages();
 
-const locales = computed(() => {
-  return Object.entries(site.value.locales).map(([key, { label, lang }]) => ({ key, label, lang }));
-});
+const currentLanguage = computed(() => languages.value.find(({ isCurrent }) => isCurrent)?.label);
 </script>
 
 <template>
   <header
     class="sticky top-[var(--layout-top-height,0px)] z-10 flex h-14 shrink-0 items-center gap-3 border-b bg-background/88 px-4 backdrop-blur-md"
   >
-    <SidebarTrigger :label="messages.toggleNavigation" />
+    <SidebarTrigger :label="messages.toggleNavigation">
+      <PanelLeft aria-hidden="true" class="max-md:hidden" />
+      <Menu aria-hidden="true" class="md:hidden" />
+    </SidebarTrigger>
 
     <Breadcrumb v-if="!page.isNotFound" :aria-label="messages.breadcrumb" class="min-w-0 flex-1">
       <BreadcrumbList>
@@ -52,24 +54,25 @@ const locales = computed(() => {
 
     <DocsSearch />
 
-    <DropdownMenu v-if="locales.length > 1">
+    <DropdownMenu v-if="languages.length > 1">
       <DropdownMenuTrigger as-child>
         <Button
           variant="ghost"
           size="sm"
-          :aria-label="`${messages.language}: ${site.locales[localeIndex]?.label}`"
+          class="max-md:hidden"
+          :aria-label="`${messages.language}: ${currentLanguage}`"
         >
           <Languages aria-hidden="true" />
-          {{ site.locales[localeIndex]?.label }}
+          {{ currentLanguage }}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem v-for="{ key, label, lang } in locales" :key="key" as-child>
+        <DropdownMenuItem v-for="{ key, label, lang, link, isCurrent } in languages" :key="key" as-child>
           <a
-            :href="linkToLocale(key)"
+            :href="link"
             :lang="lang"
             :hreflang="lang"
-            :aria-current="key === localeIndex ? 'true' : undefined"
+            :aria-current="isCurrent ? 'true' : undefined"
           >
             {{ label }}
           </a>
