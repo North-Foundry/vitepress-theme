@@ -1,6 +1,6 @@
 {
   "name": "@north-foundry/vitepress-theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A VitePress theme drawn entirely with North Foundry's web-ui components.",
   "license": "MIT",
   "author": "North Foundry",
